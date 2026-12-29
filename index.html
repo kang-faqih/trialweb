@@ -2,11 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f6f8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>SIPEKA</title>
   <link rel="icon" href="https://static.vecteezy.com/system/resources/previews/016/716/181/large_2x/website-3d-icon-png.png" type="image/x-icon">
   <style>
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
     html, body {
@@ -15,25 +18,30 @@
       width: 100%;
       height: 100%;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      background-color: #ffffff;
     }
     body {
       display: flex;
       flex-direction: column;
-      height: 100vh;
-      height: 100dvh; /* Menyesuaikan address bar browser di ponsel */
+      min-height: 100vh;
+      height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
     }
     .iframe-container {
       position: relative;
-      flex: 1;
+      flex: 1 1 auto;
       width: 100%;
       min-height: 0;
-      overflow: hidden;
+      overflow: auto;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y pinch-zoom;
     }
     iframe {
       width: 100%;
       height: 100%;
+      min-height: 100%;
       border: none;
       display: block;
     }
@@ -42,7 +50,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      font-size: clamp(0.95rem, 3.5vw, 1.15rem);
       color: #666;
       z-index: 10;
       text-align: center;
@@ -50,11 +58,11 @@
     }
     footer {
       min-height: 44px;
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
       background-color: #f4f6f8;
       border-top: 1px solid #e0e4e8;
       color: #555;
-      font-size: clamp(0.75rem, 2vw, 0.85rem);
+      font-size: clamp(0.75rem, 3vw, 0.85rem);
       line-height: 1.4;
       display: flex;
       align-items: center;
@@ -62,19 +70,13 @@
       text-align: center;
       flex-shrink: 0;
     }
-    @media (max-width: 480px) {
-      footer {
-        min-height: 40px;
-        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-      }
-    }
   </style>
 </head>
 <body>
   <div class="iframe-container">
     <div class="loader" id="loader">Loading app...</div>
-    <iframe 
-      src="https://script.google.com/macros/s/AKfycbzLU8x4aGrDxwxc5WDiMQtIKiU8pltSQsyvnDFyB77ZL6qhS6P-o-vUnxPF3rOlr-s/exec" 
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbzLU8x4aGrDxwxc5WDiMQtIKiU8pltSQsyvnDFyB77ZL6qhS6P-o-vUnxPF3rOlr-s/exec"
       title="SIPEKA DISNAKER CILEGON"
       onload="document.getElementById('loader').style.display='none';"
       allowfullscreen>
@@ -82,7 +84,7 @@
   </div>
 
   <footer>
-    &copy; 2026 SIPEKA - Disnaker Kota Cilegon
+    &copy; 2027 SIPEKA - Disnaker Kota Cilegon
   </footer>
 </body>
 </html>
